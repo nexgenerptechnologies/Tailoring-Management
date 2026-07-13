@@ -1,0 +1,513 @@
+<div class="tailorflow-dashboard">
+	<!-- Top Navigation and Role Switcher -->
+	<header class="tf-header">
+		<div class="tf-brand">
+			<span class="tf-icon">🧵</span>
+			<div>
+				<h1>TailorFlow Workshop</h1>
+				<p class="tf-subtitle">Integrated Tailoring ERP System</p>
+			</div>
+		</div>
+		<div class="tf-role-control">
+			<label for="tf-role-select">Active Workshop View:</label>
+			<select id="tf-role-select" class="tf-select">
+				<option value="counter">Shop Counter (Admin & Billing)</option>
+				<option value="cutting">Cutting Master Panel</option>
+				<option value="stitching-shirt">Stitching - Shirt Making</option>
+				<option value="stitching-pant">Stitching - Pant Making</option>
+				<option value="kaj-button">Kaj & Button Section</option>
+				<option value="press">Pressing & QC Panel</option>
+			</select>
+		</div>
+	</header>
+
+	<!-- Main Container -->
+	<main class="tf-main">
+		<!-- SHOP COUNTER PANEL -->
+		<section id="panel-counter" class="tf-panel active">
+			<!-- Top Quick Metrics -->
+			<div class="tf-metrics-grid">
+				<div class="tf-card tf-metric">
+					<h3>Active Orders</h3>
+					<p id="metric-active-count" class="metric-val">0</p>
+				</div>
+				<div class="tf-card tf-metric">
+					<h3>In Stitching</h3>
+					<p id="metric-stitching-count" class="metric-val">0</p>
+				</div>
+				<div class="tf-card tf-metric">
+					<h3>Ready for Delivery</h3>
+					<p id="metric-ready-count" class="metric-val">0</p>
+				</div>
+				<div class="tf-card tf-metric">
+					<h3>Today's Billing</h3>
+					<p id="metric-today-billing" class="metric-val">₹0</p>
+				</div>
+			</div>
+
+			<!-- Counter Action Tabs -->
+			<div class="tf-subtabs">
+				<button class="tf-tab-btn active" data-subtab="measurement-intake">1. Measurements Intake</button>
+				<button class="tf-tab-btn" data-subtab="billing-entry">2. Bill Entry</button>
+				<button class="tf-tab-btn" data-subtab="fabric-sales">3. Fabric Sales</button>
+				<button class="tf-tab-btn" data-subtab="delivery-alerts">4. Delivery Alerts</button>
+			</div>
+
+			<!-- Sub-panel: Measurements Intake -->
+			<div id="subtab-measurement-intake" class="tf-subpanel active">
+				<form id="measurement-form" class="tf-form-grid">
+					<!-- Client Search / Create -->
+					<div class="tf-card tf-form-section full-width">
+						<h2>Customer Search & Details</h2>
+						<div class="form-row-three">
+							<div class="form-group">
+								<label for="m-mobile">Mobile No <span class="required">*</span></label>
+								<div class="search-input-group">
+									<input type="text" id="m-mobile" required placeholder="Enter Mobile Number">
+									<button type="button" id="btn-search-customer" class="tf-btn secondary">Search</button>
+								</div>
+							</div>
+							<div class="form-group">
+								<label for="m-name">Customer Name <span class="required">*</span></label>
+								<input type="text" id="m-name" required placeholder="Enter Customer Name">
+							</div>
+							<div class="form-group">
+								<label for="m-other">Other Notes</label>
+								<input type="text" id="m-other" placeholder="Additional Details">
+							</div>
+						</div>
+						<div class="form-row-three">
+							<div class="form-group">
+								<label for="m-height">Height (cm)</label>
+								<input type="text" id="m-height" placeholder="Height">
+							</div>
+							<div class="form-group">
+								<label for="m-weight">Weight (kg)</label>
+								<input type="text" id="m-weight" placeholder="Weight">
+							</div>
+							<div class="form-group">
+								<label>Fabric / Reference Image</label>
+								<div class="camera-control">
+									<button type="button" id="btn-camera-capture" class="tf-btn secondary">📸 Capture Image</button>
+									<input type="file" id="file-fabric-upload" accept="image/*" style="display:none">
+									<button type="button" id="btn-file-select" class="tf-btn secondary">📁 Upload</button>
+								</div>
+								<div id="fabric-preview-container" class="preview-container">
+									<!-- Captured or uploaded file goes here -->
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Shirt Measurements (Top) -->
+					<div class="tf-card tf-form-section">
+						<div class="section-header">
+							<h2>Top (SHIRT) Measurements</h2>
+						</div>
+						<div class="measurements-input-grid">
+							<div class="form-group-compact"><label>Length</label><input type="text" id="ms-length"></div>
+							<div class="form-group-compact"><label>Chest</label><input type="text" id="ms-chest" placeholder="Fit / Loose / Loose"></div>
+							<div class="form-group-compact"><label>Front</label><input type="text" id="ms-front"></div>
+							<div class="form-group-compact"><label>Shoulder</label><input type="text" id="ms-shoulder"></div>
+							<div class="form-group-compact"><label>Sleeve</label><input type="text" id="ms-sleeve"></div>
+							<div class="form-group-compact"><label>Collar</label><input type="text" id="ms-collar"></div>
+							<div class="form-group-compact"><label>Cuff</label><input type="text" id="ms-cuff"></div>
+						</div>
+
+						<h3 class="styling-heading">Shirt Styling & Design Checkbox (Hindi/English)</h3>
+						<div class="styling-checkbox-grid">
+							<label class="cb-label"><input type="checkbox" id="cs-box-patti"> बॉक्स पट्टी (Box Patti)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-in-patti"> इन पट्टी (In Patti)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-bina-pocket"> बिना पॉकेट के (No Pocket)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-side-cover"> साइड में कवर सिलाई (Side Cover Stitch)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-sleeve-box-luppi"> बांह बॉक्स पट्टी लुपी बटन (Sleeve Box Loopy)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-two-pocket-plain"> ऊपर दो पॉकेट सादा (Top 2 Plain Pockets)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-no-shoulder"> बिना सोल्डर के (No Shoulder)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-pocket-kaj-button"> पॉकेट में काज बटन (Pocket Kaj Button)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-one-pocket"> 1 पॉकेट (1 Pocket)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-sten-button-inner"> स्टेन बटन पट्टी इनर (Sten Button Inner)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-logo-front"> फ्रंट में लोगो बनाना है (Logo Front)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-logo-pocket"> पॉकेट में लोगो बनाना है (Logo Pocket)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-sleeve-button"> आस्तीन में बटन (Sleeve Button)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-sleeve-box-patti"> बांह बॉक्स पट्टी (Sleeve Box Patti)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-american-collar-2"> अमेरिकन कोलर 2" पॉइंट (American Collar 2")</label>
+							<label class="cb-label"><input type="checkbox" id="cs-sten-inner"> स्टेन इनर (Sten Inner)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-double-stitch"> डबल सिलाई (Double Stitch)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-sten-collar"> स्टेन कॉलर (Sten Collar)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-open-shirt"> ओपन शर्ट (Open Shirt)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-apple-cut"> एप्पल कट (Apple Cut)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-kaj-patti-1-25"> 1.1/4" काज पट्टी (1.1/4" Kaj Patti)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-kaj-patti-1"> 1" काज पट्टी (1" Kaj Patti)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-point-collar"> पॉइंट कोलर (Point Collar)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-american-collar-1-5"> अमेरिकन कोलर 1.5" (American Collar 1.5")</label>
+							<label class="cb-label"><input type="checkbox" id="cs-side-cut"> साइड (Side Cut)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-bottom-fold"> बॉटम (Bottom Fold)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-round-cut"> गोल (Round Cut)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-square-cut"> चौरस (Square Cut)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-double-yoke"> डबल (Double Yoke)</label>
+							<label class="cb-label"><input type="checkbox" id="cs-inside-pocket"> अन्दर (Inside Pocket)</label>
+						</div>
+					</div>
+
+					<!-- Pant Measurements (Bottom) -->
+					<div class="tf-card tf-form-section">
+						<div class="section-header">
+							<h2>Bottom (PANT) Measurements</h2>
+						</div>
+						<div class="measurements-input-grid">
+							<div class="form-group-compact"><label>Length</label><input type="text" id="mp-length"></div>
+							<div class="form-group-compact"><label>Kamar (Waist)</label><input type="text" id="mp-kamar"></div>
+							<div class="form-group-compact"><label>Jola (Seat/Thigh)</label><input type="text" id="mp-jola"></div>
+							<div class="form-group-compact"><label>Ghtan (Knee)</label><input type="text" id="mp-ghtan"></div>
+						</div>
+
+						<h3 class="styling-heading">Pant Styling & Design Checkbox (Hindi/English)</h3>
+						<div class="styling-checkbox-grid">
+							<label class="cb-label"><input type="checkbox" id="cp-back-2-pocket-luppi"> पीछे २ पॉकेट लुपी बटन (Back 2 Pocket Loopy)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-grip"> ग्रिप (Grip)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-front-double-luppi"> सामने डबल लुपी (Front Double Loopy)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-back-1-pocket-luppi"> पीछे १ पॉकेट लुपी बटन (Back 1 Pocket Loopy)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-cross-press"> आडी प्रेस (Cross Press)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-luppi-stitch"> लुपी में सिलाई (Loopy Stitching)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-pocket-length-14"> पॉकेट लम्बाई १४" तैयार (Pocket 14" Ready)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-chirwa"> चिरवा (Chirwa)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-chapti-1"> १ चपटी (1 Pleat)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-chapti-2"> २ चपटी (2 Pleats)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-bina-chapti"> बिना चपटी (No Pleat)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-front-press"> सामने प्रेस (Front Press)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-cut-pocket"> कट पॉकेट (Cut Pocket)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-cross-pocket"> क्रॉस पॉकेट (Cross Pocket)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-side-pocket"> साइड पॉकेट (Side Pocket)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-l-pocket"> L पॉकेट (L Pocket)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-watch-pocket-2"> २ वाच पॉकेट (2 Watch Pocket)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-back-1-pocket"> पीछे १ पॉकेट (Back 1 Pocket)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-back-2-pocket"> पीछे २ पॉकेट (Back 2 Pocket)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-no-grip"> बिना ग्रिप का (No Grip)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-side-single-stitch"> साइड में सिंगल सिलाई (Side Single)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-side-double-stitch"> साइड में डबल सिलाई (Side Double)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-mohri-stitch"> मोहरी में सिलाई (Mohri Stitch)</label>
+							<label class="cb-label"><input type="checkbox" id="cp-mohri-turpai"> मोहरी में तुरपाई (Mohri Hemming)</label>
+						</div>
+					</div>
+
+					<!-- Form Footer Actions -->
+					<div class="form-actions-bar full-width">
+						<button type="button" id="btn-clear-measurements" class="tf-btn secondary">Clear Form</button>
+						<button type="submit" id="btn-save-measurements" class="tf-btn primary">Save & Print Measurements</button>
+					</div>
+				</form>
+			</div>
+
+			<!-- Sub-panel: Billing Entry -->
+			<div id="subtab-billing-entry" class="tf-subpanel">
+				<form id="billing-form" class="tf-billing-grid">
+					<!-- Client details & billing details -->
+					<div class="tf-card full-width">
+						<h2>Bill Intake</h2>
+						<div class="form-row-four">
+							<div class="form-group">
+								<label for="b-mobile">Search Client (Mobile)</label>
+								<input type="text" id="b-mobile" placeholder="Search Mobile No">
+							</div>
+							<div class="form-group">
+								<label for="b-name">Customer Name</label>
+								<input type="text" id="b-name" readonly placeholder="Selected Customer">
+							</div>
+							<div class="form-group">
+								<label for="b-trial-date">Trial Date</label>
+								<input type="date" id="b-trial-date">
+							</div>
+							<div class="form-group">
+								<label for="b-delivery-date">Delivery Date</label>
+								<input type="date" id="b-delivery-date">
+							</div>
+						</div>
+					</div>
+
+					<!-- Items Table -->
+					<div class="tf-card full-width">
+						<h2>Clothing items</h2>
+						<div class="table-container">
+							<table id="billing-items-table" class="tf-table">
+								<thead>
+									<tr>
+										<th width="80">Sr No</th>
+										<th>Item Name</th>
+										<th width="150">Pcs (Qty)</th>
+										<th width="200">Rate (₹)</th>
+										<th width="200">Amount (₹)</th>
+										<th width="100">Action</th>
+									</tr>
+								</thead>
+								<tbody>
+									<!-- Row templates are dynamically created here -->
+								</tbody>
+							</table>
+						</div>
+						<button type="button" id="btn-add-bill-row" class="tf-btn secondary mt-10">+ Add Item Row</button>
+					</div>
+
+					<!-- Payment Breakdown -->
+					<div class="tf-card payment-calculations">
+						<h2>Charges Calculation</h2>
+						<div class="form-row-two">
+							<div class="form-group">
+								<label for="b-extra">Extra Charges (₹)</label>
+								<input type="number" id="b-extra" value="0" min="0">
+							</div>
+							<div class="form-group">
+								<label for="b-fabric-amt">Fabric Amount (₹)</label>
+								<input type="number" id="b-fabric-amt" value="0" min="0">
+							</div>
+						</div>
+						<div class="form-row-three">
+							<div class="form-group">
+								<label for="b-grand-total">Grand Total (₹)</label>
+								<input type="number" id="b-grand-total" readonly value="0">
+							</div>
+							<div class="form-group">
+								<label for="b-kasar">Kasar / Discount (₹)</label>
+								<input type="number" id="b-kasar" value="0" min="0">
+							</div>
+							<div class="form-group">
+								<label for="b-paid-amount">Advance Paid (₹)</label>
+								<input type="number" id="b-paid-amount" value="0" min="0">
+							</div>
+						</div>
+						<div class="form-row-two">
+							<div class="form-group text-danger">
+								<label for="b-due-amount">Outstanding Due (₹)</label>
+								<input type="number" id="b-due-amount" readonly value="0" class="due-amount-input">
+							</div>
+							<div class="form-group">
+								<label for="b-remark">Remarks / Instruction</label>
+								<input type="text" id="b-remark" placeholder="Special stitching instructions...">
+							</div>
+						</div>
+					</div>
+
+					<div class="form-actions-bar full-width">
+						<button type="button" id="btn-clear-billing" class="tf-btn secondary">Reset Form</button>
+						<button type="submit" id="btn-save-billing" class="tf-btn primary">Save & Print Invoice</button>
+					</div>
+				</form>
+			</div>
+
+			<!-- Sub-panel: Fabric Sales -->
+			<div id="subtab-fabric-sales" class="tf-subpanel">
+				<form id="fabric-form" class="tf-billing-grid">
+					<!-- Client details & billing details -->
+					<div class="tf-card full-width">
+						<h2>Fabric Sales Intake (Thaan / Taka)</h2>
+						<div class="form-row-four">
+							<div class="form-group">
+								<label for="f-mobile">Client Mobile</label>
+								<input type="text" id="f-mobile" placeholder="Mobile No">
+							</div>
+							<div class="form-group">
+								<label for="f-name">Customer Name</label>
+								<input type="text" id="f-name" placeholder="Customer Name">
+							</div>
+							<div class="form-group">
+								<label for="f-inv-no">Inv No</label>
+								<input type="text" id="f-inv-no" placeholder="Invoice / Reference No">
+							</div>
+							<div class="form-group">
+								<label for="f-date">Bill Date</label>
+								<input type="date" id="f-date">
+							</div>
+						</div>
+					</div>
+
+					<!-- Fabric Items Table -->
+					<div class="tf-card full-width">
+						<h2>Fabric sales grid</h2>
+						<div class="table-container">
+							<table id="fabric-items-table" class="tf-table">
+								<thead>
+									<tr>
+										<th width="80">Sr No</th>
+										<th>Taka / Thaan Number</th>
+										<th>Particulars (Brand/Type)</th>
+										<th width="150">Qty (Meters)</th>
+										<th width="150">Rate per Meter (₹)</th>
+										<th width="200">Amount (₹)</th>
+										<th width="100">Action</th>
+									</tr>
+								</thead>
+								<tbody>
+									<!-- Row templates are dynamically created here -->
+								</tbody>
+							</table>
+						</div>
+						<button type="button" id="btn-add-fabric-row" class="tf-btn secondary mt-10">+ Add Fabric Row</button>
+					</div>
+
+					<!-- Payment Breakdown -->
+					<div class="tf-card payment-calculations">
+						<h2>Sales Breakdown</h2>
+						<div class="form-row-four">
+							<div class="form-group">
+								<label for="f-total-mtrs">Total Meters</label>
+								<input type="number" id="f-total-mtrs" readonly value="0">
+							</div>
+							<div class="form-group">
+								<label for="f-total-amt">Subtotal (₹)</label>
+								<input type="number" id="f-total-amt" readonly value="0">
+							</div>
+							<div class="form-group">
+								<label for="f-dis-pct">Dis (%)</label>
+								<input type="number" id="f-dis-pct" value="0" min="0" max="100">
+							</div>
+							<div class="form-group">
+								<label for="f-discount">Discount (₹)</label>
+								<input type="number" id="f-discount" value="0">
+							</div>
+						</div>
+						<div class="form-row-four">
+							<div class="form-group">
+								<label for="f-net-amt">Net Amount (₹)</label>
+								<input type="number" id="f-net-amt" readonly value="0">
+							</div>
+							<div class="form-group">
+								<label for="f-paid-amount">Paid Amount (₹)</label>
+								<input type="number" id="f-paid-amount" value="0" min="0">
+							</div>
+							<div class="form-group text-danger">
+								<label for="f-due-amount">Total Due (₹)</label>
+								<input type="number" id="f-due-amount" readonly value="0">
+							</div>
+							<div class="form-group">
+								<label for="f-account">Payment Account</label>
+								<select id="f-account" class="tf-select">
+									<option value="CASH ON HAND">CASH ON HAND</option>
+									<option value="BANK ACCOUNT">BANK ACCOUNT</option>
+									<option value="CREDIT ACCOUNT">CREDIT ACCOUNT</option>
+								</select>
+							</div>
+						</div>
+					</div>
+
+					<div class="form-actions-bar full-width">
+						<button type="button" id="btn-clear-fabric" class="tf-btn secondary">Reset Form</button>
+						<button type="submit" id="btn-save-fabric" class="tf-btn primary">Save Fabric Bill</button>
+					</div>
+				</form>
+			</div>
+
+			<!-- Sub-panel: Delivery Alerts -->
+			<div id="subtab-delivery-alerts" class="tf-subpanel">
+				<div class="tf-card full-width">
+					<div class="section-header">
+						<h2>Upcoming Deliveries Grouped by Date</h2>
+						<div class="filter-actions">
+							<input type="text" id="alert-search" placeholder="Search by name/mobile..." class="tf-input">
+						</div>
+					</div>
+					<div id="alerts-container" class="alerts-container">
+						<!-- Rendered dynamically grouped by date -->
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- CUTTING MASTER PANEL -->
+		<section id="panel-cutting" class="tf-panel">
+			<div class="tf-card full-width">
+				<div class="section-header">
+					<h2>Cutting Queue (Pending Fabrication)</h2>
+					<span class="badge" id="cutting-queue-badge">0 Pending</span>
+				</div>
+				<div class="tf-jobs-grid" id="cutting-jobs-container">
+					<!-- Rendered dynamically -->
+				</div>
+			</div>
+		</section>
+
+		<!-- STITCHING PANEL - SHIRT -->
+		<section id="panel-stitching-shirt" class="tf-panel">
+			<div class="tf-card full-width">
+				<div class="section-header">
+					<h2>Shirt Stitching Workshop Queue</h2>
+					<span class="badge badge-success" id="shirt-queue-badge">0 Shirts</span>
+				</div>
+				<div class="tf-jobs-grid" id="shirt-jobs-container">
+					<!-- Rendered dynamically -->
+				</div>
+			</div>
+		</section>
+
+		<!-- STITCHING PANEL - PANT -->
+		<section id="panel-stitching-pant" class="tf-panel">
+			<div class="tf-card full-width">
+				<div class="section-header">
+					<h2>Pant Stitching Workshop Queue</h2>
+					<span class="badge badge-success" id="pant-queue-badge">0 Pants</span>
+				</div>
+				<div class="tf-jobs-grid" id="pant-jobs-container">
+					<!-- Rendered dynamically -->
+				</div>
+			</div>
+		</section>
+
+		<!-- KAJ BUTTON PANEL -->
+		<section id="panel-kaj-button" class="tf-panel">
+			<div class="tf-card full-width">
+				<div class="section-header">
+					<h2>Kaj Buttoning & Finishing Section</h2>
+					<span class="badge" id="kaj-queue-badge">0 Pending</span>
+				</div>
+				<div class="tf-jobs-grid" id="kaj-jobs-container">
+					<!-- Rendered dynamically -->
+				</div>
+			</div>
+		</section>
+
+		<!-- PRESSING PANEL -->
+		<section id="panel-press" class="tf-panel">
+			<div class="tf-card full-width">
+				<div class="section-header">
+					<h2>Steam Pressing, Quality Control & Packing</h2>
+					<span class="badge" id="press-queue-badge">0 Pending</span>
+				</div>
+				<div class="tf-jobs-grid" id="press-jobs-container">
+					<!-- Rendered dynamically -->
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- Webcam Capture Modal -->
+	<div id="camera-modal" class="tf-modal">
+		<div class="tf-modal-content">
+			<div class="tf-modal-header">
+				<h3>Live Webcam Capture</h3>
+				<span class="tf-modal-close" id="camera-modal-close">&times;</span>
+			</div>
+			<div class="tf-modal-body">
+				<video id="webcam-video" width="100%" height="auto" autoplay playsinline></video>
+				<canvas id="webcam-canvas" style="display:none;"></canvas>
+			</div>
+			<div class="tf-modal-footer">
+				<button type="button" class="tf-btn secondary" id="btn-cancel-capture">Cancel</button>
+				<button type="button" class="tf-btn primary" id="btn-snap-photo">📸 Snap Photo</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Print Slip Modal -->
+	<div id="print-modal" class="tf-modal">
+		<div class="tf-modal-content tf-print-content">
+			<div class="tf-modal-header no-print">
+				<h3>Print Documents</h3>
+				<div>
+					<button type="button" class="tf-btn primary" onclick="window.print()">Print</button>
+					<span class="tf-modal-close" id="print-modal-close">&times;</span>
+				</div>
+			</div>
+			<div class="tf-modal-body" id="print-body">
+				<!-- Slip template rendered here -->
+			</div>
+		</div>
+	</div>
+</div>

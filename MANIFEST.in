@@ -1,0 +1,10 @@
+include LICENSE
+include README.md
+recursive-include tailoring_management *.json
+recursive-include tailoring_management *.js
+recursive-include tailoring_management *.css
+recursive-include tailoring_management *.py
+recursive-include tailoring_management *.html
+recursive-include tailoring_management *.txt
+recursive-include tailoring_management *.png
+recursive-include tailoring_management *.svg

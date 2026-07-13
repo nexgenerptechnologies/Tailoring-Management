@@ -1,0 +1,549 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:mobile_no",
+ "creation": "2026-07-13 13:52:30",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "customer_details_sb",
+  "customer_name",
+  "mobile_no",
+  "column_break_1",
+  "height",
+  "weight",
+  "fabric_image",
+  "shirt_measurements_sb",
+  "shirt_length",
+  "shirt_chest",
+  "shirt_front",
+  "shirt_shoulder",
+  "shirt_sleeve",
+  "shirt_collar",
+  "shirt_cuff",
+  "shirt_styling_sb",
+  "box_patti",
+  "in_patti",
+  "bina_pocket",
+  "side_cover",
+  "sleeve_box_luppi",
+  "two_pocket_plain",
+  "no_shoulder",
+  "pocket_kaj_button",
+  "one_pocket",
+  "sten_button_inner",
+  "logo_front",
+  "logo_pocket",
+  "sleeve_button",
+  "sleeve_box_patti",
+  "american_collar_2",
+  "sten_inner",
+  "double_stitch",
+  "sten_collar",
+  "open_shirt",
+  "apple_cut",
+  "kaj_patti_1_25",
+  "kaj_patti_1",
+  "point_collar",
+  "american_collar_1_5",
+  "side_cut",
+  "bottom_fold",
+  "round_cut",
+  "square_cut",
+  "double_yoke",
+  "inside_pocket",
+  "pant_measurements_sb",
+  "pant_length",
+  "pant_kamar",
+  "pant_jola",
+  "pant_ghtan",
+  "pant_styling_sb",
+  "back_2_pocket_luppi",
+  "grip",
+  "front_double_luppi",
+  "back_1_pocket_luppi",
+  "cross_press",
+  "luppi_stitch",
+  "pocket_length_14",
+  "chirwa",
+  "chapti_1",
+  "chapti_2",
+  "bina_chapti",
+  "front_press",
+  "cut_pocket",
+  "cross_pocket",
+  "side_pocket",
+  "l_pocket",
+  "watch_pocket_2",
+  "back_1_pocket",
+  "back_2_pocket",
+  "no_grip",
+  "side_single_stitch",
+  "side_double_stitch",
+  "mohri_stitch",
+  "mohri_turpai"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer_details_sb",
+   "fieldtype": "Section Break",
+   "label": "Customer Details"
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mobile_no",
+   "fieldtype": "Data",
+   "label": "Mobile No",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "height",
+   "fieldtype": "Data",
+   "label": "Height"
+  },
+  {
+   "fieldname": "weight",
+   "fieldtype": "Data",
+   "label": "Weight"
+  },
+  {
+   "fieldname": "fabric_image",
+   "fieldtype": "Attach Image",
+   "label": "Fabric/Reference Image"
+  },
+  {
+   "fieldname": "shirt_measurements_sb",
+   "fieldtype": "Section Break",
+   "label": "Shirt Measurements (Top)"
+  },
+  {
+   "fieldname": "shirt_length",
+   "fieldtype": "Data",
+   "label": "Length"
+  },
+  {
+   "fieldname": "shirt_chest",
+   "fieldtype": "Data",
+   "label": "Chest"
+  },
+  {
+   "fieldname": "shirt_front",
+   "fieldtype": "Data",
+   "label": "Front"
+  },
+  {
+   "fieldname": "shirt_shoulder",
+   "fieldtype": "Data",
+   "label": "Shoulder"
+  },
+  {
+   "fieldname": "shirt_sleeve",
+   "fieldtype": "Data",
+   "label": "Sleeve"
+  },
+  {
+   "fieldname": "shirt_collar",
+   "fieldtype": "Data",
+   "label": "Collar"
+  },
+  {
+   "fieldname": "shirt_cuff",
+   "fieldtype": "Data",
+   "label": "Cuff"
+  },
+  {
+   "fieldname": "shirt_styling_sb",
+   "fieldtype": "Section Break",
+   "label": "Shirt Styling Details"
+  },
+  {
+   "default": "0",
+   "fieldname": "box_patti",
+   "fieldtype": "Check",
+   "label": "\u092c\u0949\u0915\u094d\u0938 \u092a\u091f\u094d\u091f\u0940 (Box Patti)"
+  },
+  {
+   "default": "0",
+   "fieldname": "in_patti",
+   "fieldtype": "Check",
+   "label": "\u0907\u0928 \u092a\u091f\u094d\u091f\u0940 (In Patti)"
+  },
+  {
+   "default": "0",
+   "fieldname": "bina_pocket",
+   "fieldtype": "Check",
+   "label": "\u092c\u093f\u0928\u093e \u092a\u0949\u0915\u094d\u091f \u0915\u0947 (No Pocket)"
+  },
+  {
+   "default": "0",
+   "fieldname": "side_cover",
+   "fieldtype": "Check",
+   "label": "\u0938\u093e\u0907\u0921 \u092e\u0947\u0902 \u0915\u0935\u0930 \u0938\u093f\u0932\u093e\u0908 (Side Cover Stitch)"
+  },
+  {
+   "default": "0",
+   "fieldname": "sleeve_box_luppi",
+   "fieldtype": "Check",
+   "label": "\u092c\u093e\u0902\u0939 \u092c\u094c\u0915\u094d\u0938 \u092a\u091f\u094d\u091f\u0940 \u0932\u0941\u092a\u0940 \u092c\u091f\u0928 (Sleeve Box Patti Loopy Button)"
+  },
+  {
+   "default": "0",
+   "fieldname": "two_pocket_plain",
+   "fieldtype": "Check",
+   "label": "\u090a\u092a\u0930 \u0926\u094d\u0935\u093e\u0930\u093e \u0926\u094b \u092a\u0949\u0915\u094d\u091f \u0938\u093e\u0926\u093e (Top 2 Plain Pockets)"
+  },
+  {
+   "default": "0",
+   "fieldname": "no_shoulder",
+   "fieldtype": "Check",
+   "label": "\u092c\u093f\u0928\u093e \u0938\u094b\u0932\u094d\u0921\u0930 \u0915\u0947 (No Shoulder)"
+  },
+  {
+   "default": "0",
+   "fieldname": "pocket_kaj_button",
+   "fieldtype": "Check",
+   "label": "\u092a\u0949\u0915\u094d\u091f \u092e\u0947\u0902 \u0915\u093e\u091c \u092c\u091f\u0928 (Pocket Kaj Button)"
+  },
+  {
+   "default": "0",
+   "fieldname": "one_pocket",
+   "fieldtype": "Check",
+   "label": "1 \u092a\u0949\u0915\u094d\u091f (1 Pocket)"
+  },
+  {
+   "default": "0",
+   "fieldname": "sten_button_inner",
+   "fieldtype": "Check",
+   "label": "\u0938\u094d\u091f\u0947\u0928 \u092c\u091f\u0928 \u092a\u091f\u094d\u091f\u0940 \u0907\u0928\u0930 (Sten Button Patti Inner)"
+  },
+  {
+   "default": "0",
+   "fieldname": "logo_front",
+   "fieldtype": "Check",
+   "label": "\u092b\u094d\u0930\u0902\u091f \u092e\u0947\u0902 \u0932\u094b\u0917\u094b \u092c\u0928\u093e\u0928\u093e \u0939\u0948 (Logo Front)"
+  },
+  {
+   "default": "0",
+   "fieldname": "logo_pocket",
+   "fieldtype": "Check",
+   "label": "\u092a\u0949\u0915\u094d\u091f \u092e\u0947\u0902 \u0932\u094b\u0917\u094b \u092c\u0928\u093e\u0928\u093e \u0939\u0948 (Logo Pocket)"
+  },
+  {
+   "default": "0",
+   "fieldname": "sleeve_button",
+   "fieldtype": "Check",
+   "label": "\u0906\u0938\u094d\u0924\u0940\u0928 \u092e\u0947\u0902 \u092c\u091f\u0928 (Sleeve Button)"
+  },
+  {
+   "default": "0",
+   "fieldname": "sleeve_box_patti",
+   "fieldtype": "Check",
+   "label": "\u092c\u093e\u0902\u0939 \u092c\u094c\u0915\u094d\u0938 \u092a\u091f\u094d\u091f\u0940 (Sleeve Box Patti)"
+  },
+  {
+   "default": "0",
+   "fieldname": "american_collar_2",
+   "fieldtype": "Check",
+   "label": "\u0905\u092e\u0947\u0930\u093f\u0915\u0928 \u0915\u094b\u0932\u0930 2\" \u0915\u093e \u092a\u0949\u0907\u0902\u091f (American Collar 2\")"
+  },
+  {
+   "default": "0",
+   "fieldname": "sten_inner",
+   "fieldtype": "Check",
+   "label": "\u0938\u094d\u091f\u0947\u0928 \u0907\u0928\u0930 (Sten Inner)"
+  },
+  {
+   "default": "0",
+   "fieldname": "double_stitch",
+   "fieldtype": "Check",
+   "label": "\u0921\u092c\u0932 \u0938\u093f\u0932\u093e\u0908 (Double Stitch)"
+  },
+  {
+   "default": "0",
+   "fieldname": "sten_collar",
+   "fieldtype": "Check",
+   "label": "\u0938\u094d\u091f\u0947\u0928 \u0915\u0949\u0932\u0930 (Sten Collar)"
+  },
+  {
+   "default": "0",
+   "fieldname": "open_shirt",
+   "fieldtype": "Check",
+   "label": "\u0913\u092a\u0928 \u0936\u0930\u094d\u091f (Open Shirt)"
+  },
+  {
+   "default": "0",
+   "fieldname": "apple_cut",
+   "fieldtype": "Check",
+   "label": "\u090f\u092a\u094d\u092a\u0932 \u0915\u091f (Apple Cut)"
+  },
+  {
+   "default": "0",
+   "fieldname": "kaj_patti_1_25",
+   "fieldtype": "Check",
+   "label": "1.1/4\" \u0915\u093e \u0915\u093e\u091c \u092a\u091f\u094d\u091f\u0940 (1.1/4\" Kaj Patti)"
+  },
+  {
+   "default": "0",
+   "fieldname": "kaj_patti_1",
+   "fieldtype": "Check",
+   "label": "1\" \u0915\u093e \u0915\u093e\u091c \u092a\u091f\u094d\u091f\u0940 (1\" Kaj Patti)"
+  },
+  {
+   "default": "0",
+   "fieldname": "point_collar",
+   "fieldtype": "Check",
+   "label": "\u092a\u0949\u0907\u0902\u091f \u0915\u094b\u0932\u0930 (Point Collar)"
+  },
+  {
+   "default": "0",
+   "fieldname": "american_collar_1_5",
+   "fieldtype": "Check",
+   "label": "\u0905\u092e\u0947\u0930\u093f\u0915\u0928 \u0915\u094b\u0932\u0930 1.5\" (American Collar 1.5\")"
+  },
+  {
+   "default": "0",
+   "fieldname": "side_cut",
+   "fieldtype": "Check",
+   "label": "\u0938\u093e\u0908\u0921 (Side Cut)"
+  },
+  {
+   "default": "0",
+   "fieldname": "bottom_fold",
+   "fieldtype": "Check",
+   "label": "\u092c\u094c\u091f\u092e (Bottom)"
+  },
+  {
+   "default": "0",
+   "fieldname": "round_cut",
+   "fieldtype": "Check",
+   "label": "\u0917\u094b\u0932 (Round Cut)"
+  },
+  {
+   "default": "0",
+   "fieldname": "square_cut",
+   "fieldtype": "Check",
+   "label": "\u091a\u094c\u0930\u0938 (Square Cut)"
+  },
+  {
+   "default": "0",
+   "fieldname": "double_yoke",
+   "fieldtype": "Check",
+   "label": "\u0921\u092c\u0932 (Double Yoke)"
+  },
+  {
+   "default": "0",
+   "fieldname": "inside_pocket",
+   "fieldtype": "Check",
+   "label": "\u0905\u0928\u094d\u0926\u0930 (Inside)"
+  },
+  {
+   "fieldname": "pant_measurements_sb",
+   "fieldtype": "Section Break",
+   "label": "Pant Measurements (Bottom)"
+  },
+  {
+   "fieldname": "pant_length",
+   "fieldtype": "Data",
+   "label": "Length"
+  },
+  {
+   "fieldname": "pant_kamar",
+   "fieldtype": "Data",
+   "label": "Kamar (Waist)"
+  },
+  {
+   "fieldname": "pant_jola",
+   "fieldtype": "Data",
+   "label": "Jola (Seat/Thigh)"
+  },
+  {
+   "fieldname": "pant_ghtan",
+   "fieldtype": "Data",
+   "label": "Ghtan (Knee)"
+  },
+  {
+   "fieldname": "pant_styling_sb",
+   "fieldtype": "Section Break",
+   "label": "Pant Styling Details"
+  },
+  {
+   "default": "0",
+   "fieldname": "back_2_pocket_luppi",
+   "fieldtype": "Check",
+   "label": "\u092a\u094d\u0930\u0940\u091b\u0947 \u0968 \u092a\u0949\u0915\u094d\u091f \u0932\u0941\u092a\u0940 \u092c\u091f\u0928 (Back 2 Pocket Loopy)"
+  },
+  {
+   "default": "0",
+   "fieldname": "grip",
+   "fieldtype": "Check",
+   "label": "\u0917\u094d\u0930\u093f\u092a (Grip)"
+  },
+  {
+   "default": "0",
+   "fieldname": "front_double_luppi",
+   "fieldtype": "Check",
+   "label": "\u0938\u093e\u092e\u0928\u0947 \u0921\u092c\u0932 \u0932\u0941\u092a\u0940 (Front Double Loopy)"
+  },
+  {
+   "default": "0",
+   "fieldname": "back_1_pocket_luppi",
+   "fieldtype": "Check",
+   "label": "\u092a\u094d\u0930\u0940\u091b\u0947 \u0967 \u092a\u0949\u0915\u094d\u091f \u0932\u0941\u092a\u0940 \u092c\u091f\u0928 (Back 1 Pocket Loopy)"
+  },
+  {
+   "default": "0",
+   "fieldname": "cross_press",
+   "fieldtype": "Check",
+   "label": "\u0906\u0921\u0940 \u092a\u094d\u0930\u0947\u0938 (Cross Press)"
+  },
+  {
+   "default": "0",
+   "fieldname": "luppi_stitch",
+   "fieldtype": "Check",
+   "label": "\u0932\u0941\u092a\u0940 \u092e\u0947\u0902 \u0938\u093f\u0932\u093e\u0908 (Loopy Stitching)"
+  },
+  {
+   "default": "0",
+   "fieldname": "pocket_length_14",
+   "fieldtype": "Check",
+   "label": "\u092a\u0949\u0915\u094d\u091f \u0932\u092e\u094d\u092c\u093e\u0908 \u0967\u096a\" \u0924\u0948\u092f\u093e\u0930 (Pocket Length 14\" Ready)"
+  },
+  {
+   "default": "0",
+   "fieldname": "chirwa",
+   "fieldtype": "Check",
+   "label": "\u091a\u093f\u0930\u0935\u093e (Chirwa)"
+  },
+  {
+   "default": "0",
+   "fieldname": "chapti_1",
+   "fieldtype": "Check",
+   "label": "\u0967 \u091a\u092a\u091f\u0940 (1 Pleat)"
+  },
+  {
+   "default": "0",
+   "fieldname": "chapti_2",
+   "fieldtype": "Check",
+   "label": "\u0968 \u091a\u092a\u091f\u0940 (2 Pleats)"
+  },
+  {
+   "default": "0",
+   "fieldname": "bina_chapti",
+   "fieldtype": "Check",
+   "label": "\u092c\u093f\u0928\u093e \u091a\u092a\u091f\u0940 (No Pleat)"
+  },
+  {
+   "default": "0",
+   "fieldname": "front_press",
+   "fieldtype": "Check",
+   "label": "\u0938\u093e\u092e\u0928\u0947 \u092a\u094d\u0930\u0947\u0938 (Front Press)"
+  },
+  {
+   "default": "0",
+   "fieldname": "cut_pocket",
+   "fieldtype": "Check",
+   "label": "\u0915\u091f \u092a\u0949\u0915\u094d\u091f (Cut Pocket)"
+  },
+  {
+   "default": "0",
+   "fieldname": "cross_pocket",
+   "fieldtype": "Check",
+   "label": "\u0915\u094d\u0930\u0949\u0938 \u092a\u0949\u0915\u094d\u091f (Cross Pocket)"
+  },
+  {
+   "default": "0",
+   "fieldname": "side_pocket",
+   "fieldtype": "Check",
+   "label": "\u0938\u093e\u0908\u0921 \u092a\u0949\u0915\u094d\u091f (Side Pocket)"
+  },
+  {
+   "default": "0",
+   "fieldname": "l_pocket",
+   "fieldtype": "Check",
+   "label": "L \u092a\u0949\u0915\u094d\u091f (L Pocket)"
+  },
+  {
+   "default": "0",
+   "fieldname": "watch_pocket_2",
+   "fieldtype": "Check",
+   "label": "\u0968 \u0935\u093e\u091a \u092a\u0949\u0915\u094d\u091f (2 Watch Pocket)"
+  },
+  {
+   "default": "0",
+   "fieldname": "back_1_pocket",
+   "fieldtype": "Check",
+   "label": "\u092a\u094d\u0930\u0940\u091b\u0947 \u0967 \u092a\u0949\u0915\u094d\u091f (Back 1 Pocket)"
+  },
+  {
+   "default": "0",
+   "fieldname": "back_2_pocket",
+   "fieldtype": "Check",
+   "label": "\u092a\u094d\u0930\u0940\u091b\u0947 \u0968 \u092a\u0949\u0915\u094d\u091f (Back 2 Pocket)"
+  },
+  {
+   "default": "0",
+   "fieldname": "no_grip",
+   "fieldtype": "Check",
+   "label": "\u092c\u093f\u0928\u093e \u0917\u094d\u0930\u093f\u092a \u0915\u093e (No Grip)"
+  },
+  {
+   "default": "0",
+   "fieldname": "side_single_stitch",
+   "fieldtype": "Check",
+   "label": "\u0938\u093e\u0908\u0921 \u092e\u0947\u0902 \u0938\u093f\u0902\u0917\u0932 \u0938\u093f\u0932\u093e\u0908 (Side Single Stitch)"
+  },
+  {
+   "default": "0",
+   "fieldname": "side_double_stitch",
+   "fieldtype": "Check",
+   "label": "\u0938\u093e\u0908\u0921 \u092e\u0947\u0902 \u0921\u092c\u0932 \u0938\u093f\u0932\u093e\u0908 (Side Double Stitch)"
+  },
+  {
+   "default": "0",
+   "fieldname": "mohri_stitch",
+   "fieldtype": "Check",
+   "label": "\u092e\u094b\u0939\u0930\u0940 \u092e\u0947\u0902 \u0938\u093f\u0932\u093e\u0908 (Mohri Stitch)"
+  },
+  {
+   "default": "0",
+   "fieldname": "mohri_turpai",
+   "fieldtype": "Check",
+   "label": "\u092e\u094b\u0939\u0930\u0940 \u092e\u0947\u0902 \u0924\u0941\u0930\u092a\u093e\u0908 (Mohri Hemming)"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-07-13 13:52:30",
+ "modified_by": "Administrator",
+ "module": "Tailoring",
+ "name": "Tailoring Measurement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

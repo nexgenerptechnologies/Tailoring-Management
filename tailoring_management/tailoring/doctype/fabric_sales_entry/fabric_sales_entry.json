@@ -1,0 +1,181 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-07-13 13:52:30",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "customer_sb",
+  "naming_series",
+  "mobile_no",
+  "customer_name",
+  "column_break_1",
+  "bill_date",
+  "inv_no",
+  "items_sb",
+  "sales_items",
+  "totals_sb",
+  "total_mtrs",
+  "total_amt",
+  "account",
+  "haste",
+  "column_break_2",
+  "net_amt",
+  "dis_pct",
+  "discount",
+  "paid_amount",
+  "total_due"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer_sb",
+   "fieldtype": "Section Break",
+   "label": "Customer Details"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "TAIL-FAB-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mobile_no",
+   "fieldtype": "Data",
+   "label": "Mobile No",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bill_date",
+   "fieldtype": "Date",
+   "label": "Bill Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "inv_no",
+   "fieldtype": "Data",
+   "label": "Inv No",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "items_sb",
+   "fieldtype": "Section Break",
+   "label": "Sales Details"
+  },
+  {
+   "fieldname": "sales_items",
+   "fieldtype": "Table",
+   "label": "Sales Items",
+   "options": "Fabric Sales Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "totals_sb",
+   "fieldtype": "Section Break",
+   "label": "Summary"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_mtrs",
+   "fieldtype": "Float",
+   "label": "Total Mtrs",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_amt",
+   "fieldtype": "Currency",
+   "label": "Total Amt",
+   "read_only": 1
+  },
+  {
+   "default": "CASH ON HAND",
+   "fieldname": "account",
+   "fieldtype": "Select",
+   "label": "Account",
+   "options": "CASH ON HAND\nBANK ACCOUNT\nCREDIT ACCOUNT"
+  },
+  {
+   "fieldname": "haste",
+   "fieldtype": "Data",
+   "label": "Haste"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "net_amt",
+   "fieldtype": "Currency",
+   "label": "Net Amt",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "dis_pct",
+   "fieldtype": "Float",
+   "label": "Dis (%)"
+  },
+  {
+   "default": "0",
+   "fieldname": "discount",
+   "fieldtype": "Currency",
+   "label": "Discount"
+  },
+  {
+   "default": "0",
+   "fieldname": "paid_amount",
+   "fieldtype": "Currency",
+   "label": "Paid Amt"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_due",
+   "fieldtype": "Currency",
+   "label": "Total Due",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-07-13 13:52:30",
+ "modified_by": "Administrator",
+ "module": "Tailoring",
+ "name": "Fabric Sales Entry",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
