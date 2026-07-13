@@ -215,6 +215,10 @@
    "label": "\u092a\u0949\u0915\u094d\u091f \u092e\u0947\u0902 \u0915\u093e\u091c \u092c\u091f\u0928 (Pocket Kaj Button)"
   },
   {
+   "fieldname": "shirt_col_1",
+   "fieldtype": "Column Break"
+  },
+  {
    "default": "0",
    "fieldname": "one_pocket",
    "fieldtype": "Check",
@@ -263,6 +267,10 @@
    "label": "\u0938\u094d\u091f\u0947\u0928 \u0907\u0928\u0930 (Sten Inner)"
   },
   {
+   "fieldname": "shirt_col_2",
+   "fieldtype": "Column Break"
+  },
+  {
    "default": "0",
    "fieldname": "double_stitch",
    "fieldtype": "Check",
@@ -303,6 +311,10 @@
    "fieldname": "point_collar",
    "fieldtype": "Check",
    "label": "\u092a\u0949\u0907\u0902\u091f \u0915\u094b\u0932\u0930 (Point Collar)"
+  },
+  {
+   "fieldname": "shirt_col_3",
+   "fieldtype": "Column Break"
   },
   {
    "default": "0",
@@ -413,6 +425,10 @@
    "label": "\u0932\u0941\u092a\u0940 \u092e\u0947\u0902 \u0938\u093f\u0932\u093e\u0908 (Loopy Stitching)"
   },
   {
+   "fieldname": "pant_col_1",
+   "fieldtype": "Column Break"
+  },
+  {
    "default": "0",
    "fieldname": "pocket_length_14",
    "fieldtype": "Check",
@@ -449,6 +465,10 @@
    "label": "\u0938\u093e\u092e\u0928\u0947 \u092a\u094d\u0930\u0947\u0938 (Front Press)"
   },
   {
+   "fieldname": "pant_col_2",
+   "fieldtype": "Column Break"
+  },
+  {
    "default": "0",
    "fieldname": "cut_pocket",
    "fieldtype": "Check",
@@ -483,6 +503,10 @@
    "fieldname": "back_1_pocket",
    "fieldtype": "Check",
    "label": "\u092a\u094d\u0930\u0940\u091b\u0947 \u0967 \u092a\u0949\u0915\u094d\u091f (Back 1 Pocket)"
+  },
+  {
+   "fieldname": "pant_col_3",
+   "fieldtype": "Column Break"
   },
   {
    "default": "0",
